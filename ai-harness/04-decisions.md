@@ -1,28 +1,6 @@
 # Decision Log
 
-## DD-001: Use a lightweight AI harness for project memory
-
-### Status
-Accepted
-
-### Context
-The project will be developed with AI assistance and needs durable context across sessions.
-
-### Decision
-Use the `ai-harness/` structure defined in `harness_guide.md`.
-
-### Reason
-It keeps project goals, requirements, architecture, decisions, progress, tests, and reusable prompts explicit without adding much overhead.
-
-### Alternatives Considered
-- Keep notes only in chat history
-- Use a larger documentation system from the start
-
-### Consequences
-- Positive: Less context loss across sessions
-- Negative / trade-off: Small maintenance cost after each meaningful change
-
-## DD-002: Separate core logic from external adapters
+## DD-001: Separate core logic from external adapters
 
 ### Status
 Accepted
@@ -42,3 +20,29 @@ This keeps the project easy to test and easier to extend later.
 ### Consequences
 - Positive: Better testability and clearer boundaries
 - Negative / trade-off: Slightly more structure up front
+
+## DD-002: Use explicit domain terminology for source and output workbooks
+
+### Status
+Accepted
+
+### Context
+The initial description used generic names such as "Final Output Excel", which are easy to misunderstand during future AI-assisted development.
+
+### Decision
+Use the following shared names in documentation and code discussions:
+- `Planning Schedule Workbook`
+- `Pending PO Export`
+- `Delivery Tracking Workbook`
+- `Delivery Tracking Records`
+
+### Reason
+These names describe each artifact by business role, making discussions clearer for both humans and AI coding assistants.
+
+### Alternatives Considered
+- Keep generic names such as "Planning file" and "Final Output Excel"
+- Use names tied directly to the current manual spreadsheet names
+
+### Consequences
+- Positive: Clearer communication and more stable domain language
+- Negative / trade-off: Existing informal names may still appear in conversation and need to be mapped back to the shared terminology

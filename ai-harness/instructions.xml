@@ -15,6 +15,10 @@
     <rule>Before changing architecture, update the decision log.</rule>
     <rule>After completing a task, update progress.</rule>
     <rule>If a requirement is unclear, document the assumption before implementing.</rule>
+    <rule>Use the project-managed uv environment for Python commands.</rule>
+    <rule>When asked to update memory, inspect git status, git diff, changed files, and actual verification results before editing harness files.</rule>
+    <rule>Use repository evidence as the source of truth for memory updates, not conversation recall alone.</rule>
+    <rule>Keep AI working rules in instructions and prompts; keep product or technical decisions in the decision log.</rule>
   </workflow>
 
   <code_rules>
@@ -29,6 +33,7 @@
     <rule>Add or update tests for each new behavior.</rule>
     <rule>Prefer testing core logic directly.</rule>
     <rule>Add regression tests for fixed bugs.</rule>
+    <rule>Run tests through uv, for example: uv run pytest.</rule>
   </testing_rules>
 
   <avoid>

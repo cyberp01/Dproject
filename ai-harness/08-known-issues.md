@@ -1,18 +1,18 @@
 # Known Issues
 
-## KI-001: First workflow is not yet defined
+## KI-001: Detailed workbook schemas and transformation rules are not yet defined
 
 ### Problem
-The project structure exists, but the concrete automation use case has not been specified.
+The business workflow is known, but detailed source fields, output fields, Sarah's item filters, and record matching rules have not been specified yet.
 
 ### Impact
-Implementation cannot progress responsibly beyond scaffolding.
+Implementation cannot progress responsibly beyond high-level design.
 
 ### Current Workaround
-Use generic architecture and starter requirements only.
+Use shared domain terminology, inspect raw sample files in the notebook, and keep architecture at the workflow level.
 
 ### Proposed Fix
-Document the first workflow, inputs, outputs, constraints, and acceptance criteria.
+Document source schemas, sample rows, filter conditions, merge keys, output schema, and handling for unmatched records.
 
 ### Status
 Open

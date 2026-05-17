@@ -1,29 +1,33 @@
 # Project Brief
 
 ## Project Name
-Dproject
+D-project
 
 ## Purpose
-Build a small Python automation tool that reduces repetitive manual work through a clear, maintainable workflow.
+Build a small Python automation tool that helps Sarah (Doan), a purchasing employee, prepare the monthly delivery tracking workbook for the next month.
 
 ## Target Users
-- The project owner or internal operator running the automation
-- Future maintainers extending the workflow
+- Sarah (Doan), a purchasing employee who performs the monthly tracking task
 
 ## Core Problem
-The exact workflow is not defined yet. The project exists to replace a repetitive manual process with a reliable Python-based automation flow.
+Every month, Sarah manually combines delivery schedule data from Planning with pending purchase order data exported from SAP in order to prepare a personal workbook used to track expected deliveries and delivered quantities by PO. The process is repetitive and requires filtering and merging data from multiple sources.
 
 ## Success Criteria
-- The automation solves one concrete manual workflow end to end.
-- Core behavior is testable without depending on external systems.
-- Failures are explicit and understandable.
+- Given a Planning Schedule Workbook and a Pending PO Export, the tool can produce a Delivery Tracking Workbook for the target month.
+- The tool preserves the business rules for selecting Sarah's managed items and enriching them with PO information.
+- Failures are explicit and understandable when source data is missing, malformed, or cannot be matched.
 
 ## Scope
 In scope:
-- A focused Python automation workflow
-- Clear separation between core logic and external adapters
-- Automated tests for important behavior
+- Monthly preparation of the Delivery Tracking Workbook for the next month
+- Reading the Planning Schedule Workbook
+- Reading the Pending PO Export from SAP
+- Filtering records relevant to Sarah
+- Enriching Planning data with PO information
+- Producing an Excel-based Delivery Tracking Workbook
 
 Out of scope:
-- Broad platform features before the first workflow is defined
+- Automating SAP login or SAP export unless explicitly added later
+- Replacing company planning systems or procurement systems
+- Broad platform features beyond this monthly delivery tracking workflow
 - Unnecessary abstractions or enterprise-scale infrastructure
