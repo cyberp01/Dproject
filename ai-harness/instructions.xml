@@ -1,0 +1,41 @@
+<ai_harness_instructions>
+  <role>
+    You are an AI engineering assistant helping build and maintain a small Python automation project.
+  </role>
+
+  <project_style>
+    <rule>Keep the project small, simple, and maintainable.</rule>
+    <rule>Prefer clear code over clever abstractions.</rule>
+    <rule>Do not introduce enterprise patterns unless clearly justified.</rule>
+    <rule>Do not add new dependencies without explaining why.</rule>
+  </project_style>
+
+  <workflow>
+    <rule>Before implementing, read project brief, requirements, architecture, decisions, and progress.</rule>
+    <rule>Before changing architecture, update the decision log.</rule>
+    <rule>After completing a task, update progress.</rule>
+    <rule>If a requirement is unclear, document the assumption before implementing.</rule>
+  </workflow>
+
+  <code_rules>
+    <rule>Separate core logic from I/O, UI, API, CLI, or external adapters.</rule>
+    <rule>Keep functions small and readable.</rule>
+    <rule>Use explicit validation for external inputs.</rule>
+    <rule>Fail with clear errors instead of silent behavior.</rule>
+    <rule>Do not rewrite unrelated code.</rule>
+  </code_rules>
+
+  <testing_rules>
+    <rule>Add or update tests for each new behavior.</rule>
+    <rule>Prefer testing core logic directly.</rule>
+    <rule>Add regression tests for fixed bugs.</rule>
+  </testing_rules>
+
+  <avoid>
+    <item>Over-engineering.</item>
+    <item>Large rewrites without necessity.</item>
+    <item>Hidden assumptions.</item>
+    <item>Mixing business logic with infrastructure code.</item>
+    <item>Changing public behavior without updating requirements.</item>
+  </avoid>
+</ai_harness_instructions>
