@@ -20,7 +20,7 @@ Sarah (Doan) works in the purchasing department of a food ingredient manufacturi
 ## Desired Workflow
 1. Sarah provides the Planning Schedule Workbook for the next month.
 2. Sarah provides the Pending PO Export from SAP.
-3. The tool filters Planning records to the items managed by Sarah.
+3. The tool filters Planning records to Sarah-managed item scope using `Plant`, `Code mới`, and positive planned quantity.
 4. The tool filters and joins relevant pending PO information.
 5. The tool outputs a ready-to-use Delivery Tracking Workbook for the target month.
 
@@ -28,7 +28,13 @@ Sarah (Doan) works in the purchasing department of a food ingredient manufacturi
 - The workflow is monthly and is triggered by Planning data received on the 17th day of each month.
 - The output is prepared for the next delivery month, not the current month.
 - The workflow depends on two business inputs: the Planning Schedule Workbook and the Pending PO Export.
-- Detailed fields, filter conditions, managed item lists, and matching logic are not defined yet and must be documented before implementation.
+- Sarah maintains the Planning item scope as a list of `Plant` and `Code mới` pairs.
+- Planning plant codes and Pending PO plant codes are not always identical; Sarah's workflow uses a maintained cross-source plant mapping as an override when direct plant matching is not valid.
+- A future version may also include Planning records where `PIC == "ĐOAN"` once Sarah has active company records after probation.
+- In the Planning Schedule Workbook, the day columns after `Sum` contain the actual planned delivery schedule: each numeric cell represents a planned quantity on the date shown in that column header.
+- Sarah may maintain a PO Blacklist for exceptional purchase orders that should be excluded from Pending PO preparation.
+- When preparing the next month's plan during the current month, Sarah uses Current Month Tracking Records to account for the deliveries still expected in the current month before assigning remaining Pending PO candidates to the next month's plan.
+- Pending PO matching logic and the full output schema are not defined yet and must be documented before implementation.
 
 ## Shared Domain Terminology
 
@@ -36,3 +42,7 @@ Sarah (Doan) works in the purchasing department of a food ingredient manufacturi
 - `Pending PO Export`: the SAP export containing pending purchase order data used to enrich the tracking output.
 - `Delivery Tracking Workbook`: Sarah's final monthly Excel output used to track delivery schedule and delivered quantity by PO.
 - `Delivery Tracking Records`: normalized records created after filtering and merging data from the two inputs.
+- `Current Month Tracking Records`: the tracking records for the current month, used as reference context when preparing the next month's plan before the current month has ended.
+- `Planning Item Scope`: the Sarah-maintained list of `Plant` and `Code mới` pairs used to select relevant Planning records.
+- `Plant Mapping`: the maintained override mapping between Planning plant codes and Pending PO plant codes used before cross-source matching; if no override exists, the original Planning plant code is used directly.
+- `PO Blacklist`: the Sarah-maintained list of purchase orders to exclude from Pending PO preparation for exceptional business cases.

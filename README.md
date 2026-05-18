@@ -7,6 +7,7 @@ Small Python automation project for generating Sarah's monthly delivery tracking
 ```text
 .
 ├── ai-harness/
+├── config/
 ├── notebooks/
 ├── sample-data/
 ├── src/
@@ -52,5 +53,20 @@ The reusable prompt lives at `ai-harness/prompts/update-memory.md`.
    `ai-harness/01-product-context.md`.
 3. Add detailed workbook schemas and transformation rules to the harness.
 4. Explore source data in `notebooks/01_data_exploration.ipynb`.
-5. Implement core logic under `src/dproject/`.
-6. Add tests under `tests/`.
+5. Maintain Sarah's Planning item scope in `config/planning_item_scope.csv`.
+6. Implement core logic under `src/dproject/`.
+7. Add tests under `tests/`.
+
+## Current Output
+
+The current all-item pipeline writes the next-month tracking records to:
+
+```text
+sample-data/04_next_month_tracking_record.csv
+```
+
+Manual baseline comparison is explored in:
+
+```text
+notebooks/02_compare_manual_baseline.ipynb
+```

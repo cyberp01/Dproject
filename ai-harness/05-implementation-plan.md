@@ -4,13 +4,20 @@
 - [x] Define the monthly delivery tracking workflow
 - [x] Establish shared domain terminology
 - [x] Add initial sample data for exploration
-- [ ] Document source schemas, output schema, filtering rules, and merge keys
+- [x] Define the first Planning filtering rule
+- [x] Identify Planning day columns as delivery schedule event sources
+- [x] Define the first cross-source plant mappings
+- [x] Define the first Pending PO preparation rules
+- [x] Define current-month reconciliation for excluded Pending PO rows
+- [x] Define current-month consumption of earliest Pending PO candidates
+- [x] Define chronological quantity allocation from Pending PO candidates into Planning delivery events
+- [ ] Document source schemas, output schema, and merge keys
 
 ## Phase 2: Core Automation
-- [ ] Add first core interfaces or functions
+- [x] Add first core interfaces or functions
 - [ ] Implement workbook readers and writer
 - [ ] Implement filtering and merge logic
-- [ ] Implement the first end-to-end automation flow
+- [x] Implement the first end-to-end automation flow
 - [ ] Add validation for external inputs
 - [ ] Add tests for core logic
 
