@@ -1,7 +1,7 @@
 # Progress
 
 ## Current Status
-The first all-item transformation pipeline is implemented and can generate next-month tracking records from the current sample inputs. Final-output validation against Sarah's manual baseline is now in place, and the current generated output matches `38 / 53` in-scope items (`71.7%`).
+The first all-item transformation pipeline is implemented and can generate next-month tracking records from the current sample inputs. Final-output validation against Sarah's manual baseline is now in place. After disabling PO Blacklist quantity offset and tightening the Current Month Tracking date window to day 17 through month-end, the generated output matches `40 / 53` in-scope items (`75.5%`).
 
 ## Done
 - Created project scaffold for a small Python automation tool
@@ -33,19 +33,26 @@ The first all-item transformation pipeline is implemented and can generate next-
 - Added a manual-baseline comparison notebook using `02b_pending_po.csv`
 - Simplified baseline validation to one final-output comparison at the grain of Planning Plant, material, delivery date, PO, PO line, and allocated quantity
 - Measured the current final-output comparison result at `38 / 53` matched items and `15 / 53` mismatched items
+- Started an experiment that disables PO Blacklist quantity offset during current-month consumption; blacklisted rows now only exclude POs from next-month candidates
+- Rebuilt `04_next_month_tracking_record.csv` after the PO Blacklist quantity-offset experiment; output now has `146` rows
+- Re-ran final-output baseline comparison after the experiment; match rate stayed `38 / 53` (`71.7%`)
+- Tightened Current Month Tracking Records filtering to the current-month window only: day 17 through the last day of that month
+- Rebuilt `04_next_month_tracking_record.csv` after tightening the Current Month Tracking date window; output now has `143` rows
+- Re-ran final-output baseline comparison after the date-window fix; match rate improved to `40 / 53` (`75.5%`) with `13 / 53` mismatched items
 
 ## In Progress
 - Investigate the remaining final-output mismatches, refine the final output schema, and add automated tests
+- Investigate the remaining `13 / 53` final-output mismatches after the Current Month Tracking date-window fix
 
 ## Blocked
 - The final output schema and broader mismatch-handling policy are not fully defined yet
 - The current generated output still mismatches Sarah's manual baseline for `15 / 53` in-scope items
 
 ## Next Steps
-1. Investigate the `15` current final-output mismatches from `notebooks/02_compare_manual_baseline.ipynb`
-2. Review `04_next_month_tracking_record.csv` across the mismatched sample materials
-3. Finalize the Delivery Tracking Workbook output schema
-4. Define broader mismatch-handling policy for allocation and reconciliation
+1. Investigate remaining final-output mismatches from `notebooks/02_compare_manual_baseline.ipynb`
+2. Decide whether PO Blacklist quantity offset should remain disabled or be restored with stricter matching rules
+3. Confirm whether current-month consumption should also match PO identity, not only plant/material quantity
+4. Finalize the Delivery Tracking Workbook output schema
 5. Add automated tests for the confirmed sample cases
 
 ## Last Session Summary
@@ -67,3 +74,7 @@ The first all-item transformation pipeline is implemented and can generate next-
 - Generated the first all-item next-month tracking record CSV from the implemented pipeline
 - Added a manual-baseline notebook and reduced validation to one final-output comparison that includes PO and PO line assignment
 - Measured the first full comparison result: `38 / 53` items match, `15 / 53` items mismatch
+- Temporarily disabled PO Blacklist quantity offset as an explicit experiment to retest whether blacklist should affect current-month consumption quantity
+- Rebuilt and compared the final output after the experiment; total match rate stayed `71.7%`, with `1200 / 210000006` fixed and `1200 / 210000316` newly mismatched
+- Updated the Current Month Tracking Records rule so only delivery dates from day 17 through month-end are treated as remaining current-month deliveries
+- Rebuilt and compared after the date-window fix; final-output match rate improved to `40 / 53` (`75.5%`) and mismatch count dropped to `13`

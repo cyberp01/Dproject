@@ -44,7 +44,8 @@ Used for:
 - Planning plant codes should map to the correct Pending PO plant codes before cross-source matching
 - Planning plants without an override mapping should fall back to exact same-plant matching
 - Pending PO candidates should sort by delivery date, exclude zero pending quantity, and exclude blacklisted PO numbers
-- Pending PO quantities removed by blacklist filtering and current-month candidate consumption should reconcile against Current Month Tracking Records from day 17 onward for matching plant and material
+- During the current PO Blacklist experiment, blacklisted PO quantities should not reduce current-month consumption quantity
+- Current-month candidate consumption quantities should reconcile against Current Month Tracking Records from day 17 through the last day of the current month for matching plant and material
 - Excluded Pending PO rows should preserve a readable removal-rule label
 - Remaining current-month tracking quantity should consume earliest Pending PO quantities in chronological order, including partial consumption of the final PO and preservation of its residual quantity
 - Pending PO removal rules should respect business priority

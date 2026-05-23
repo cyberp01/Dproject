@@ -7,6 +7,7 @@ import pandas as pd
 
 CURRENT_MONTH_START = pd.Timestamp("2026-05-01")
 CURRENT_MONTH_CUTOFF_START = CURRENT_MONTH_START.replace(day=17)
+CURRENT_MONTH_END = CURRENT_MONTH_START + pd.offsets.MonthEnd(0)
 TARGET_YEAR = 2026
 
 
@@ -114,16 +115,7 @@ def _prepare_next_month_candidates(
     )
 
     remaining_current_month_quantity = current_month_rows["So luong parsed"].sum()
-    quantity_already_removed_before_consumption = (
-        pending_after_zero.loc[
-            pending_after_zero["Purchasing Document"].isin(blacklist["Purchasing Document"]),
-            "Still to be delivered (qty) parsed",
-        ].sum()
-    )
-    current_month_quantity_to_allocate = max(
-        remaining_current_month_quantity - quantity_already_removed_before_consumption,
-        0,
-    )
+    current_month_quantity_to_allocate = remaining_current_month_quantity
     consumed_quantities: list[float] = []
     remaining_quantities: list[float] = []
     for pending_quantity in pending_after_blacklist["Still to be delivered (qty) parsed"]:
@@ -218,6 +210,7 @@ def build_next_month_tracking_records(
             (current_month_tracking["Plant code"] == pending_po_plant)
             & (current_month_tracking["Material"] == material_code)
             & (current_month_tracking["Ngay giao hang parsed"] >= CURRENT_MONTH_CUTOFF_START)
+            & (current_month_tracking["Ngay giao hang parsed"] <= CURRENT_MONTH_END)
         ].copy()
         candidates = _prepare_next_month_candidates(
             matching_pending,

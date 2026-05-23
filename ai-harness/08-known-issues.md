@@ -60,7 +60,7 @@ Current Month Tracking Records are now used to reconcile excluded Pending PO qua
 The sample reconciliation is understood, but broader behavior for mismatches, partial matches, and ambiguous cases still needs definition.
 
 ### Current Workaround
-Use the sample reconciliation to validate the concept during exploration.
+Use the sample reconciliation to validate the concept during exploration. The active date window is day 17 through the last day of the current month.
 
 ### Proposed Fix
 Define mismatch handling, matching keys, and whether reconciliation is only diagnostic or should block output generation.
@@ -84,3 +84,20 @@ Investigate the remaining mismatched items, identify missing allocation or busin
 
 ### Status
 Open
+
+## KI-006: PO Blacklist quantity handling is under experiment
+
+### Problem
+It is unclear whether blacklisted PO quantities should offset current-month tracking quantity before current-month candidate consumption. The earlier implementation did apply this offset, but the current experiment disables it.
+
+### Impact
+Final-output matching may improve or regress depending on whether the offset was accidentally masking or causing allocation errors.
+
+### Current Workaround
+Treat blacklisted POs as exclusions only. Do not subtract their quantities from current-month tracking quantity during the current experiment.
+
+### Proposed Fix
+Compare the generated output before and after the experiment against Sarah's manual baseline. If the previous behavior is needed, restore the documented rollback logic from `DD-006` and add regression tests.
+
+### Status
+Experimental

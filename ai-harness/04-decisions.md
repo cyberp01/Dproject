@@ -123,3 +123,25 @@ The active workflow should rely on explicit current-month tracking consumption r
 - Positive: Candidate selection follows the business process more closely
 - Positive: Each removed row has a clearer explanation
 - Negative / trade-off: The pipeline must preserve staged rule execution rather than a single combined boolean filter
+
+## DD-006: Temporarily disable PO Blacklist quantity offset during current-month consumption
+
+### Status
+Experimental
+
+### Context
+The pipeline previously subtracted the `Still to be delivered` quantity of blacklisted PO rows from the current-month tracking quantity before consuming remaining Pending PO candidates. This behavior was introduced during reconciliation work, but it is not clearly established as a business rule and can create residual quantities that are hard to explain.
+
+### Decision
+For the current experiment, PO Blacklist rows only exclude matching purchase orders from next-month candidates. Their quantities are not subtracted from the current-month tracking quantity before `REMOVE_PO_COVERED_BY_CURRENT_MONTH_TRACKING` consumption runs.
+
+### Reason
+This isolates the business meaning of the PO Blacklist as an exceptional exclusion list and allows the team to retest final-output matching without the additional blacklist quantity offset.
+
+### Rollback Note
+If testing shows the offset behavior is needed, restore the previous logic by subtracting the sum of blacklisted rows' `Still to be delivered (qty) parsed` from `remaining_current_month_quantity` before current-month candidate consumption.
+
+### Consequences
+- Positive: PO Blacklist behavior is easier to reason about during mismatch investigation
+- Positive: Future AI assistants can identify this as a reversible experiment rather than a settled business decision
+- Negative / trade-off: Some cases that depended on blacklist quantity offset may regress until the correct reconciliation rule is defined

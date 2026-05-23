@@ -70,6 +70,7 @@ Acceptance Criteria:
   3. `REMOVE_PO_COVERED_BY_CURRENT_MONTH_TRACKING`
 - Rows with `Still to be delivered (qty) = 0` are excluded by `REMOVE_ZERO_PENDING_QTY`.
 - Rows whose purchasing document appears in the maintained PO Blacklist are excluded by `REMOVE_BLACKLISTED_PO`.
+- Experimental current behavior: PO Blacklist quantities are not subtracted from current-month tracking quantity before current-month consumption.
 - Remaining current-month tracking quantity may consume earliest Pending PO rows via `REMOVE_PO_COVERED_BY_CURRENT_MONTH_TRACKING`.
 - The initial PO Blacklist includes `4100002140`.
 
@@ -80,8 +81,9 @@ Description:
 Acceptance Criteria:
 - Rows excluded by the current-month date window, PO Blacklist, and current-month candidate-consumption step can be summarized for reconciliation.
 - Excluded Pending PO rows retain the rule that removed them for auditability.
-- Current Month Tracking Records from the 17th day of the current month onward can be summarized by plant and material.
+- Current Month Tracking Records from the 17th day through the last day of the current month can be summarized by plant and material.
 - The reconciliation compares removed Pending PO quantity with current-month tracking quantity for matching plant and material.
+- During the current PO Blacklist experiment, blacklist quantities should be reported separately and should not offset the quantity consumed by current-month candidate consumption.
 - For the sample item `Plant = 1200`, `Code mới = 210000316`, removed Pending PO quantity `225` matches current-month tracking quantity `225` for Pending PO plant `1102` and material `210000316`.
 
 ### FR-009: Remove Pending PO candidates consumed by remaining current-month deliveries
@@ -89,7 +91,7 @@ Description:
 - The tool should remove the earliest Pending PO candidates that are expected to be consumed by deliveries still remaining in the current month.
 
 Acceptance Criteria:
-- Current Month Tracking Records from the 17th day onward define the remaining current-month quantity by plant and material.
+- Current Month Tracking Records from the 17th day through the last day of the current month define the remaining current-month quantity by plant and material.
 - Pending PO candidates are sorted chronologically before current-month consumption is applied.
 - Earliest Pending PO quantities are consumed in order until they cover the remaining current-month tracking quantity.
 - A Pending PO may be partially consumed by current-month demand; only the consumed portion is removed and the residual quantity remains available for next-month allocation.
