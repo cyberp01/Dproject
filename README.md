@@ -25,6 +25,7 @@ This project uses `uv` to manage dependencies and the project virtual environmen
 uv sync
 uv run pytest
 uv run python
+uv run dproject --base-dir /path/to/runtime-folder
 ```
 
 Use `uv run` for project commands so they execute inside the locked project environment rather than the system Python.
@@ -69,4 +70,37 @@ Manual baseline comparison is explored in:
 
 ```text
 notebooks/02_compare_manual_baseline.ipynb
+```
+
+## Windows Packaging
+
+The repo is prepared for a Windows PyInstaller `--onedir` build. Build instructions live in:
+
+```text
+packaging/README-windows.md
+```
+
+The packaged app expects this runtime layout:
+
+```text
+DProject/
+├── DProject.exe
+├── _internal/
+├── config/
+├── input/
+└── output/
+```
+
+Default input files:
+
+```text
+input/01_planning.csv
+input/02_pending_po.csv
+input/03_current_month_tracking_records.csv
+```
+
+Default output file:
+
+```text
+output/04_next_month_tracking_record.csv
 ```

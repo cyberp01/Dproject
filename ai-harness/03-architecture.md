@@ -19,6 +19,13 @@ Responsibility:
 - Write the Delivery Tracking Workbook
 - Call external systems only if later requirements explicitly add that behavior
 
+### CLI and Packaged Runtime
+Responsibility:
+- Provide a command-line entrypoint for development and packaged execution
+- Support a Windows PyInstaller `--onedir` runtime folder
+- Read default input files from `input/`, config files from `config/`, and write output files to `output/`
+- Allow explicit path overrides for development and troubleshooting
+
 ### Validation
 Responsibility:
 - Reject malformed source workbooks early
@@ -79,6 +86,7 @@ Normalized Records + Planning Item Scope + Plant Mapping + PO Blacklist
 project-root/
 ├── src/
 │   └── dproject/
+├── packaging/
 ├── tests/
 └── ai-harness/
 ```
@@ -99,3 +107,4 @@ project-root/
 - Pending PO quantities should be allocated chronologically into Planning delivery events before final output assembly.
 - Allocation must support many-to-one and one-to-many relationships between Pending PO rows and Planning delivery dates.
 - Allocation should fully absorb the current Pending PO before advancing to the next Pending PO.
+- Packaged runtime logic should resolve paths relative to the executable folder when frozen, and relative to the current working directory during normal CLI execution.

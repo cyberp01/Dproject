@@ -26,8 +26,13 @@ Used for:
 ### Integration Tests
 Used for:
 - End-to-end flow from sample Planning and Pending PO inputs to a generated Delivery Tracking Workbook
+- CLI execution against a runtime folder containing `input/`, `config/`, and `output/`
 - Excel reader and writer integration
 - CLI or adapter invocation if added later
+
+Current coverage:
+- CLI missing-file handling
+- CLI execution against the packaged runtime folder layout using sample CSV/config files
 
 ### Manual Test Harness
 Used for:
@@ -56,6 +61,8 @@ Used for:
 - Planning day headers such as `1-Jun`, `8-Jun`, and `15-Jun` should be sorted as dates, not lexicographic strings
 - Final-output validation should compare the complete output grain: Planning Plant, material, delivery date, PO, PO line, and allocated quantity
 - A generated item should only count as matched when its final output rows match Sarah's manual baseline at that complete grain
+- Packaged-runtime CLI execution should read default source CSV files from `input/`, config files from `config/`, and write the generated output to `output/`
+- Missing packaged-runtime input or config files should produce clear error messages and a non-zero exit code
 - Missing required planning fields should fail clearly
 - Missing required pending PO fields should fail clearly
 - Unmatched records should be handled explicitly

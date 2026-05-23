@@ -145,3 +145,28 @@ If testing shows the offset behavior is needed, restore the previous logic by su
 - Positive: PO Blacklist behavior is easier to reason about during mismatch investigation
 - Positive: Future AI assistants can identify this as a reversible experiment rather than a settled business decision
 - Negative / trade-off: Some cases that depended on blacklist quantity offset may regress until the correct reconciliation rule is defined
+
+## DD-007: Package the tool for Windows with PyInstaller onedir
+
+### Status
+Accepted
+
+### Context
+Sarah should be able to run the tool on Windows without installing Python, uv, or project dependencies.
+
+### Decision
+Prepare the project for a PyInstaller `--onedir` Windows package. The packaged runtime folder contains `DProject.exe`, PyInstaller internals, `config/`, `input/`, and `output/`.
+
+### Reason
+`--onedir` is easier to troubleshoot than `--onefile`, supports external config files cleanly, and avoids requiring end users to install anything.
+
+### Alternatives Considered
+- Require users to run the project through Python and uv
+- Build a single-file executable with PyInstaller `--onefile`
+- Build a GUI before the business logic and output contract are stable
+
+### Consequences
+- Positive: End users only need the built `dist/DProject` folder
+- Positive: Config files remain visible and maintainable
+- Positive: The CLI can be tested before building the executable
+- Negative / trade-off: The Windows executable should be built on Windows, not from macOS

@@ -11,6 +11,7 @@
 - [x] Define current-month reconciliation for excluded Pending PO rows
 - [x] Define current-month consumption of earliest Pending PO candidates
 - [x] Define chronological quantity allocation from Pending PO candidates into Planning delivery events
+- [x] Define Windows `onedir` packaging approach
 - [ ] Document source schemas, output schema, and merge keys
 
 ## Phase 2: Core Automation
@@ -18,6 +19,8 @@
 - [ ] Implement workbook readers and writer
 - [ ] Implement filtering and merge logic
 - [x] Implement the first end-to-end automation flow
+- [x] Add CLI entrypoint for packaged runtime layout
+- [x] Add Windows PyInstaller `onedir` packaging scaffold
 - [ ] Add validation for external inputs
 - [ ] Add tests for core logic
 

@@ -39,10 +39,14 @@ The first all-item transformation pipeline is implemented and can generate next-
 - Tightened Current Month Tracking Records filtering to the current-month window only: day 17 through the last day of that month
 - Rebuilt `04_next_month_tracking_record.csv` after tightening the Current Month Tracking date window; output now has `143` rows
 - Re-ran final-output baseline comparison after the date-window fix; match rate improved to `40 / 53` (`75.5%`) with `13 / 53` mismatched items
+- Added a package-friendly CLI entrypoint for the Windows `onedir` runtime layout
+- Added PyInstaller `onedir` packaging scaffold and Windows build instructions under `packaging/`
+- Added CLI smoke tests for missing runtime files and successful packaged runtime layout execution
 
 ## In Progress
 - Investigate the remaining final-output mismatches, refine the final output schema, and add automated tests
 - Investigate the remaining `13 / 53` final-output mismatches after the Current Month Tracking date-window fix
+- Build and smoke-test `dist/DProject` on a Windows machine
 
 ## Blocked
 - The final output schema and broader mismatch-handling policy are not fully defined yet
@@ -53,7 +57,7 @@ The first all-item transformation pipeline is implemented and can generate next-
 2. Decide whether PO Blacklist quantity offset should remain disabled or be restored with stricter matching rules
 3. Confirm whether current-month consumption should also match PO identity, not only plant/material quantity
 4. Finalize the Delivery Tracking Workbook output schema
-5. Add automated tests for the confirmed sample cases
+5. Build and smoke-test the Windows `onedir` package
 
 ## Last Session Summary
 - Initialized the repository structure and AI harness according to `harness_guide.md`
@@ -78,3 +82,5 @@ The first all-item transformation pipeline is implemented and can generate next-
 - Rebuilt and compared the final output after the experiment; total match rate stayed `71.7%`, with `1200 / 210000006` fixed and `1200 / 210000316` newly mismatched
 - Updated the Current Month Tracking Records rule so only delivery dates from day 17 through month-end are treated as remaining current-month deliveries
 - Rebuilt and compared after the date-window fix; final-output match rate improved to `40 / 53` (`75.5%`) and mismatch count dropped to `13`
+- Prepared the repository for Windows `onedir` packaging with a CLI, PyInstaller spec, PowerShell build script, and runtime layout documentation
+- Added and passed the first CLI tests for packaged runtime behavior
